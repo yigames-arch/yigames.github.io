@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YIGames - War Part, ФПИ, Банк, Обби, MewbSim War</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --orange: #ff6b35;
+            --yellow: #ffd166;
+            --purple: #9d4edd;
+            --black-green: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
+            --dark-bg: #0f172a;
+            --light-text: #f8fafc;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(157, 78, 221, 0.15) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--orange);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: var(--black-green);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            border: 2px solid var(--yellow);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--orange), var(--yellow), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, var(--orange), var(--purple));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .language-switch {
+            display: flex;
+            gap: 10px;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 5px;
+            border-radius: 20px;
+            border: 2px solid var(--orange);
+        }
+
+        .lang-btn {
+            padding: 5px 12px;
+            border: none;
+            background: transparent;
+            color: var(--light-text);
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--orange);
+            color: var(--dark-bg);
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9));
+            border-radius: 20px;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--orange), var(--yellow), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .release-date {
+            background: var(--black-green);
+            color: var(--yellow);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-bottom: 2rem;
+            border: 2px solid var(--yellow);
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            padding: 0.8rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .tg-btn {
+            background: linear-gradient(45deg, #0088cc, #00aaff);
+            color: white;
+        }
+
+        .website-btn {
+            background: linear-gradient(45deg, var(--purple), #7e22ce);
+            color: white;
+        }
+
+        .linkify-btn {
+            background: linear-gradient(45deg, var(--orange), var(--yellow));
+            color: var(--dark-bg);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .games-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--yellow), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--orange);
+            border-radius: 2px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .game-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--orange);
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--black-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 2px solid var(--yellow);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 160px;
+            background: var(--black-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--yellow);
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--yellow);
+        }
+
+        .game-info p {
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .news-section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            border-left: 4px solid var(--orange);
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateX(5px);
+        }
+
+        .news-date {
+            color: var(--yellow);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--orange);
+        }
+
+        .news-card p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: rgba(9, 14, 26, 0.95);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 2rem;
+            border-top: 2px solid var(--purple);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--orange), var(--yellow), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-bg);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .copyright {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .language-switch {
+                margin-left: auto;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .download-btn {
+                width: 80%;
+                justify-content: center;
+            }
+            
+            .games-grid, .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .release-date {
+                font-size: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">YI</div>
+            <div class="logo-text">YIGames</div>
+        </div>
+        <div class="nav-container">
+            <nav class="nav-links">
+                <a href="#home" data-ru="Главная" data-en="Home">Главная</a>
+                <a href="#games" data-ru="Игры" data-en="Games">Игры</a>
+                <a href="#news" data-ru="Новости" data-en="News">Новости</a>
+                <a href="#download" data-ru="Скачать" data-en="Download">Скачать</a>
+            </nav>
+            <div class="language-switch">
+                <button class="lang-btn active" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1 data-ru="YIGames - Серия игр War Part и другие хиты!" data-en="YIGames - War Part Series and Other Hits!">YIGames - Серия игр War Part и другие хиты!</h1>
+        <p data-ru="War Part в Roblox, ФПИ, Банк, Обби в Roblox и MewbSim War. Эволюция разработки: от Pocket Code к Newcatroid и Unity + C#." data-en="War Part in Roblox, FPI, Bank, Obby in Roblox and MewbSim War. Development evolution: from Pocket Code to Newcatroid and Unity + C#.">War Part в Roblox, ФПИ, Банк, Обби в Roblox и MewbSim War. Эволюция разработки: от Pocket Code к Newcatroid и Unity + C#.</p>
+        <div class="release-date">
+            <i class="fas fa-calendar-alt"></i> <span data-ru="Дата выхода: 13.01.2026" data-en="Release Date: 01/13/2026">Дата выхода: 13.01.2026</span>
+        </div>
+        <div class="download-buttons" id="download">
+            <a href="https://t.me/yigames_official" class="download-btn tg-btn">
+                <i class="fab fa-telegram"></i> <span data-ru="Telegram" data-en="Telegram">Telegram</span>
+            </a>
+            <a href="#games" class="download-btn website-btn">
+                <i class="fas fa-download"></i> <span data-ru="Скачать игры" data-en="Download Games">Скачать игры</span>
+            </a>
+            <a href="https://linkify.to/yigames" class="download-btn linkify-btn">
+                <i class="fas fa-link"></i> <span data-ru="Linkify" data-en="Linkify">Linkify</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="games-section" id="games">
+        <h2 class="section-title" data-ru="Наши игры" data-en="Our Games">Наши игры</h2>
+        <div class="games-grid">
+            <div class="game-card">
+                <div class="game-badge" data-ru="Roblox" data-en="Roblox">Roblox</div>
+                <div class="game-image">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <div class="game-info">
+                    <h3 data-ru="War Part" data-en="War Part">War Part</h3>
+                    <p data-ru="Эпическая серия военных сражений в Roblox. Тактические миссии и реалистичные бои в огромном виртуальном мире." data-en="Epic series of military battles in Roblox. Tactical missions and realistic combat in a huge virtual world.">Эпическая серия военных сражений в Roblox. Тактические миссии и реалистичные бои в огромном виртуальном мире.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-badge" data-ru="Pocket Code" data-en="Pocket Code">Pocket Code</div>
+                <div class="game-image">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="game-info">
+                    <h3 data-ru="ФПИ (Федеральная Полиция)" data-en="FPI (Federal Police)">ФПИ (Федеральная Полиция)</h3>
+                    <p data-ru="Станьте полицейским и поддерживайте порядок. Первая игра в серии, созданная на Pocket Code." data-en="Become a police officer and maintain order. The first game in the series, created on Pocket Code.">Станьте полицейским и поддерживайте порядок. Первая игра в серии, созданная на Pocket Code.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-badge" data-ru="Newcatroid" data-en="Newcatroid">Newcatroid</div>
+                <div class="game-image">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="game-info">
+                    <h3 data-ru="Банк" data-en="Bank">Банк</h3>
+                    <p data-ru="Управляйте собственным банком и защищайте активы от грабителей. Создано на платформе Newcatroid." data-en="Manage your own bank and protect assets from robbers. Created on the Newcatroid platform.">Управляйте собственным банком и защищайте активы от грабителей. Создано на платформе Newcatroid.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-badge" data-ru="Roblox" data-en="Roblox">Roblox</div>
+                <div class="game-image">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="game-info">
+                    <h3 data-ru="Обби" data-en="Obby">Обби</h3>
+                    <p data-ru="Уютная жизнь в собственном доме с возможностью кастомизации и социальных взаимодействий в Roblox." data-en="Cozy life in your own home with customization and social interactions in Roblox.">Уютная жизнь в собственном доме с возможностью кастомизации и социальных взаимодействий в Roblox.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-badge" data-ru="Unity + C#" data-en="Unity + C#">Unity + C#</div>
+                <div class="game-image">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="game-info">
+                    <h3 data-ru="MewbSim War" data-en="MewbSim War">MewbSim War</h3>
+                    <p data-ru="Финальная версия серии - мощный военный симулятор на Unity с использованием современного C#. Скоро!" data-en="Final version of the series - powerful military simulator on Unity using modern C#. Coming soon!">Финальная версия серии - мощный военный симулятор на Unity с использованием современного C#. Скоро!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section" id="news">
+        <h2 class="section-title" data-ru="Новости" data-en="News">Новости</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">
+                    <i class="far fa-calendar"></i> 13.01.2026
+                </div>
+                <h3 data-ru="🎉 Открытие официального сайта YIGames!" data-en="🎉 Official YIGames Website Launch!">🎉 Открытие официального сайта YIGames!</h3>
+                <p data-ru="Мы рады сообщить о запуске нашего нового официального сайта! Теперь вы можете легко находить все наши игры, новости и контакты в одном месте. Спасибо за поддержку!" data-en="We are excited to announce the launch of our new official website! Now you can easily find all our games, news, and contacts in one place. Thank you for your support!">Мы рады сообщить о запуске нашего нового официального сайта! Теперь вы можете легко находить все наши игры, новости и контакты в одном месте. Спасибо за поддержку!</p>
+            </div>
+
+            <div class="news-card">
+                <div class="news-date">
+                    <i class="far fa-calendar"></i> 13.01.2026
+                </div>
+                <h3 data-ru="🧪 Тестирование новых функций" data-en="🧪 New Features Testing">🧪 Тестирование новых функций</h3>
+                <p data-ru="Начинаем тестирование новых игровых механик во всех играх серии! Если вы хотите стать бета-тестером, присоединяйтесь к нашему Telegram-каналу и следите за обновлениями." data-en="We are starting to test new game mechanics in all series games! If you want to become a beta tester, join our Telegram channel and follow the updates.">Начинаем тестирование новых игровых механик во всех играх серии! Если вы хотите стать бета-тестером, присоединяйтесь к нашему Telegram-каналу и следите за обновлениями.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://t.me/yigames_official" class="social-link">
+                    <i class="fab fa- telegram"></i>
+                </a>
+                <a href="https://youtube.com/@yigames" class="social-link">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://vk.com/yigames" class="social-link">
+                    <i class="fab fa-vk"></i>
+                </a>
+                <a href="https://discord.gg/yigames" class="social-link">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://github.com/yigames" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <p class="copyright" data-ru="© 2026 YIGames. Все права защищены. Roblox является зарегистрированной торговой маркой Roblox Corporation." data-en="© 2026 YIGames. All rights reserved. Roblox is a registered trademark of Roblox Corporation.">© 2026 YIGames. Все права защищены. Roblox является зарегистрированной торговой маркой Roblox Corporation.</p>
+            <p class="copyright" style="margin-top: 10px; color: var(--yellow);" data-ru="Путь разработки: Pocket Code → Newcatroid → Unity + C# | Дата релиза: 13.01.2026" data-en="Development path: Pocket Code → Newcatroid → Unity + C# | Release date: 01/13/2026">Путь разработки: Pocket Code → Newcatroid → Unity + C# | Дата релиза: 13.01.2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        let currentLang = 'ru';
+        
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-ru]').forEach(element => {
+                if (lang === 'ru') {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.dataset.ru;
+                    } else {
+                        element.textContent = element.dataset.ru;
+                    }
+                } else {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.dataset.en;
+                    } else {
+                        element.textContent = element.dataset.en;
+                    }
+                }
+            });
+        }
+        
+        // Add event listeners to language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchLanguage(btn.dataset.lang);
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Button hover effects
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'translateY(-3px)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Card hover effects
+        document.querySelectorAll('.game-card, .news-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = card.classList.contains('game-card') ? 'translateY(-10px)' : 'translateX(5px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
+```
